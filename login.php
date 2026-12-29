@@ -79,11 +79,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p>Don't have an account? <a href="register.php">Sign Up</a></p>
             </div>
 
-            <div style="margin-top: 20px; padding: 15px; background: var(--darker-bg); border-radius: 8px; font-size: 12px; color: var(--text-muted);">
-                <strong>Demo Accounts:</strong><br>
-                User: budi@email.com / password123<br>
-                Admin: admin@streamtube.com / password123
-            </div>
         </div>
     </div>
 </body>

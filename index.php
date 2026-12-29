@@ -369,7 +369,7 @@ if (isset($_SESSION['user_id'])) {
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2024 Streamtube. All rights reserved.</p>
+            <p>&copy; 2024 Streamtube. All rights reserved.</p><p style="margin-top: 10px;"><a href="https://www.themoviedb.org" target="_blank" rel="noopener"><img src="assets/tmdb.svg" alt="TMDB" style="height: 14px; vertical-align: middle; margin-right: 8px;" onerror="this.remove()"></a>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
         </div>
     </footer>
 

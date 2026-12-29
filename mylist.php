@@ -99,7 +99,7 @@ $myList = queryAll("
             <div class="footer-links"><h4>Account</h4><ul><li><a href="profile.php">Profile</a></li><li><a href="membership.php">Membership</a></li><li><a href="history.php">History</a></li><li><a href="mylist.php">My List</a></li><li><a href="logout.php">Logout</a></li></ul></div>
             <div class="footer-social"><h4>Follow Us</h4><div class="social-icons"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
         </div>
-        <div class="footer-bottom"><p>&copy; 2024 Streamtube. All rights reserved.</p></div>
+        <div class="footer-bottom"><p>&copy; 2024 Streamtube. All rights reserved.</p><p style="margin-top: 10px;"><a href="https://www.themoviedb.org" target="_blank" rel="noopener"><img src="assets/tmdb.svg" alt="TMDB" style="height: 14px; vertical-align: middle; margin-right: 8px;" onerror="this.remove()"></a>This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>
     </footer>
 
     <script src="assets/js/script.js"></script>
