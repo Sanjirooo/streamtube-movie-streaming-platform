@@ -155,8 +155,6 @@ CREATE TABLE membership_transactions (
 -- ============================================
 -- INSERT DEFAULT DATA
 -- NOTE: Password hash di-generate dari password_hash()
--- Login demo: admin@streamtube.com / password123
--- Login demo: user@email.com / password123
 -- ============================================
 
 -- Membership Packages
@@ -166,11 +164,11 @@ INSERT INTO membership_packages (name, slug, price, duration_days, benefits, bad
 ('Gold', 'gold', 50000, 30, 'Badge Gold di profil dan komentar\nNama lebih menonjol\nBenefit eksklusif member Gold', '#ffd700', 'Gold Member Banner', 3, 1),
 ('Platinum', 'platinum', 75000, 30, 'Badge Platinum premium\nTulisan menonton sepuasnya\nBenefit paling lengkap di Streamtube', '#8de6ff', 'Platinum Unlimited Banner', 4, 1);
 
--- Admin Account (password: password123)
+-- Admin Account
 INSERT INTO users (name, email, password, role) VALUES
 ('Administrator', 'admin@streamtube.com', '$2y$12$Z93EMuJl4VAjHpEX95uzc.JYIjwkBfIJa//Z39CNHzTikIv22Z50e', 'admin');
 
--- Regular Users (password: password123)
+-- Regular Users
 INSERT INTO users (name, email, password, role, membership_package_id, membership_status, membership_started_at, membership_expired_at) VALUES
 ('User Demo', 'user@email.com', '$2y$12$Z93EMuJl4VAjHpEX95uzc.JYIjwkBfIJa//Z39CNHzTikIv22Z50e', 'user', NULL, 'none', NULL, NULL),
 ('Budi Santoso', 'budi@email.com', '$2y$12$Z93EMuJl4VAjHpEX95uzc.JYIjwkBfIJa//Z39CNHzTikIv22Z50e', 'user', 1, 'active', NOW() - INTERVAL 3 DAY, NOW() + INTERVAL 27 DAY),
@@ -181,58 +179,58 @@ INSERT INTO users (name, email, password, role, membership_package_id, membershi
 INSERT INTO movies (title, genre, type, year, synopsis, poster, banner, video_url, is_hero, view_count) VALUES
 
 -- TRENDING / HERO MOVIES
-('The Last Kingdom', 'Action, Drama, History', 'trending', 2022, 'Menceritakan kisah Uhtred, seorang Saxon yang dibesarkan oleh orang-orang Denmark setelah orphaned. Ia berjuang untuk memenuhi tujuan hidupnya dan mendapatkan kembali tanah leluhurnya.', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400', 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1920', 'https://www.youtube.com/embed', 1, 15234),
+('The Last Kingdom', 'Action, Drama, History', 'trending', 2022, 'Menceritakan kisah Uhtred, seorang Saxon yang dibesarkan oleh orang-orang Denmark setelah orphaned. Ia berjuang untuk memenuhi tujuan hidupnya dan mendapatkan kembali tanah leluhurnya.', 'https://image.tmdb.org/t/p/w500/8eJf0hxgIhE6QSxbtuNCekTddy1.jpg', 'https://image.tmdb.org/t/p/w780/8eJf0hxgIhE6QSxbtuNCekTddy1.jpg', 'https://www.youtube.com/embed', 1, 15234),
 
-('Stranger Things', 'Sci-Fi, Horror, Drama', 'trending', 2024, 'Quando a jovem Will desaparece, sua mãe, o chefe de polícia e seus amigos tentam entender o que aconteceu.', 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=400', 'https://images.unsplash.com/photo-1535016120720-40c646be5580?w=1920', 'https://www.youtube.com/embed', 1, 23456),
+('Stranger Things', 'Sci-Fi, Horror, Drama', 'trending', 2024, 'Quando a jovem Will desaparece, sua mãe, o chefe de polícia e seus amigos tentam entender o que aconteceu.', 'https://image.tmdb.org/t/p/w500/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg', 'https://image.tmdb.org/t/p/w780/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg', 'https://www.youtube.com/embed', 1, 23456),
 
-('Wednesday', 'Comedy, Mystery, Horror', 'trending', 2022, 'Follows Wednesday Addams series of murders at Nevermore Academy.', 'https://images.unsplash.com/photo-1600980697393-7f3277f6f24e?w=400', 'https://images.unsplash.com/photo-1600093463592-8e36ae240ef3?w=1920', 'https://www.youtube.com/embed', 1, 18976),
+('Wednesday', 'Comedy, Mystery, Horror', 'trending', 2022, 'Follows Wednesday Addams series of murders at Nevermore Academy.', 'https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg', 'https://image.tmdb.org/t/p/w780/9PFonBhy4cQy7Jz20NpMygczOkv.jpg', 'https://www.youtube.com/embed', 1, 18976),
 
 -- MOVIES
-('Dune', 'Sci-Fi, Adventure', 'movie', 2021, 'A noble family becomes embroiled in a war for control over the galaxy most valuable asset.', 'https://images.unsplash.com/photo-1544441893-675973e31985?w=400', 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1920', 'https://www.youtube.com/embed', 0, 8765),
+('Dune', 'Sci-Fi, Adventure', 'movie', 2021, 'A noble family becomes embroiled in a war for control over the galaxy most valuable asset.', 'https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg', 'https://image.tmdb.org/t/p/w780/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg', 'https://www.youtube.com/embed', 0, 8765),
 
-('The Batman', 'Action, Crime, Drama', 'movie', 2022, 'When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate.', 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400', 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=1920', 'https://www.youtube.com/embed', 0, 12340),
+('The Batman', 'Action, Crime, Drama', 'movie', 2022, 'When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate.', 'https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg', 'https://image.tmdb.org/t/p/w780/74xTEgt7R36Fpooo50r9T25onhq.jpg', 'https://www.youtube.com/embed', 0, 12340),
 
-('Spider-Man: No Way Home', 'Action, Adventure, Sci-Fi', 'movie', 2021, 'With Spider identity revealed, Peter asks Doctor Strange for help.', 'https://images.unsplash.com/photo-1534809027769-b00d7a0f9d6f?w=400', 'https://images.unsplash.com/photo-1518676590747-1e3d2a04c9a0?w=1920', 'https://www.youtube.com/embed', 0, 19234),
+('Spider-Man: No Way Home', 'Action, Adventure, Sci-Fi', 'movie', 2021, 'With Spider identity revealed, Peter asks Doctor Strange for help.', 'https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg', 'https://image.tmdb.org/t/p/w780/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg', 'https://www.youtube.com/embed', 0, 19234),
 
-('The Dark Knight', 'Action, Crime, Drama', 'movie', 2008, 'When the menace known as the Joker wreaks havoc and chaos on the people of Gotham.', 'https://images.unsplash.com/photo-1506461883276-70415253a80?w=400', 'https://images.unsplash.com/photo-1533231432538-c9152fb0a4a2?w=1920', 'https://www.youtube.com/embed', 0, 28765),
+('The Dark Knight', 'Action, Crime, Drama', 'movie', 2008, 'When the menace known as the Joker wreaks havoc and chaos on the people of Gotham.', 'https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg', 'https://image.tmdb.org/t/p/w780/qJ2tW6WMUDux911r6m7haRef0WH.jpg', 'https://www.youtube.com/embed', 0, 28765),
 
-('Oppenheimer', 'Biography, Drama, History', 'movie', 2023, 'The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.', 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400', 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920', 'https://www.youtube.com/embed', 0, 14532),
+('Oppenheimer', 'Biography, Drama, History', 'movie', 2023, 'The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.', 'https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg', 'https://image.tmdb.org/t/p/w780/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg', 'https://www.youtube.com/embed', 0, 14532),
 
-('Inception', 'Action, Adventure, Sci-Fi', 'movie', 2010, 'A thief who steals corporate secrets through dream-sharing technology is given the inverse task.', 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400', 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920', 'https://www.youtube.com/embed', 0, 21345),
+('Inception', 'Action, Adventure, Sci-Fi', 'movie', 2010, 'A thief who steals corporate secrets through dream-sharing technology is given the inverse task.', 'https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg', 'https://image.tmdb.org/t/p/w780/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg', 'https://www.youtube.com/embed', 0, 21345),
 
-('Interstellar', 'Adventure, Drama, Sci-Fi', 'movie', 2014, 'A team of explorers travel through a wormhole in space in an attempt to ensure humanity survival.', 'https://images.unsplash.com/photo-1534996858221-380b92700493?w=400', 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920', 'https://www.youtube.com/embed', 0, 25678),
+('Interstellar', 'Adventure, Drama, Sci-Fi', 'movie', 2014, 'A team of explorers travel through a wormhole in space in an attempt to ensure humanity survival.', 'https://image.tmdb.org/t/p/w500/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg', 'https://image.tmdb.org/t/p/w780/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg', 'https://www.youtube.com/embed', 0, 25678),
 
-('Avengers: Endgame', 'Action, Adventure, Drama', 'movie', 2019, 'After devastating events, the Avengers assemble once more to reverse Thanos actions.', 'https://images.unsplash.com/photo-1624996756521-4afe3d8b176d?w=400', 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=1920', 'https://www.youtube.com/embed', 0, 29876),
+('Avengers: Endgame', 'Action, Adventure, Drama', 'movie', 2019, 'After devastating events, the Avengers assemble once more to reverse Thanos actions.', 'https://image.tmdb.org/t/p/w500/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg', 'https://image.tmdb.org/t/p/w780/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg', 'https://www.youtube.com/embed', 0, 29876),
 
-('Joker', 'Crime, Drama, Thriller', 'movie', 2019, 'In Gotham City, mentally troubled comedian Arthur Fleck is disregarded and mistreated by society.', 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=400', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1920', 'https://www.youtube.com/embed', 0, 17890),
+('Joker', 'Crime, Drama, Thriller', 'movie', 2019, 'In Gotham City, mentally troubled comedian Arthur Fleck is disregarded and mistreated by society.', 'https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg', 'https://image.tmdb.org/t/p/w780/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg', 'https://www.youtube.com/embed', 0, 17890),
 
 -- SERIES
-('Breaking Bad', 'Crime, Drama, Thriller', 'series', 2013, 'A high school chemistry teacher diagnosed with lung cancer turns to manufacturing methamphetamine.', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400', 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1920', 'https://www.youtube.com/embed', 0, 32456),
+('Breaking Bad', 'Crime, Drama, Thriller', 'series', 2013, 'A high school chemistry teacher diagnosed with lung cancer turns to manufacturing methamphetamine.', 'https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg', 'https://image.tmdb.org/t/p/w780/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg', 'https://www.youtube.com/embed', 0, 32456),
 
-('Game of Thrones', 'Action, Adventure, Drama', 'series', 2019, 'Nine noble families fight for control over the lands of Westeros, while an ancient enemy returns.', 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=400', 'https://images.unsplash.com/photo-1534809027769-b00d7a0f9d6f?w=1920', 'https://www.youtube.com/embed', 0, 45678),
+('Game of Thrones', 'Action, Adventure, Drama', 'series', 2019, 'Nine noble families fight for control over the lands of Westeros, while an ancient enemy returns.', 'https://image.tmdb.org/t/p/w500/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg', 'https://image.tmdb.org/t/p/w780/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg', 'https://www.youtube.com/embed', 0, 45678),
 
-('The Witcher', 'Action, Adventure, Fantasy', 'series', 2023, 'Geralt of Rivia, a mutated monster-hunter for hire, struggles to find his place in a world where people often prove more wicked than beasts.', 'https://images.unsplash.com/photo-1544441893-675973e31985?w=400', 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1920', 'https://www.youtube.com/embed', 0, 23456),
+('The Witcher', 'Action, Adventure, Fantasy', 'series', 2023, 'Geralt of Rivia, a mutated monster-hunter for hire, struggles to find his place in a world where people often prove more wicked than beasts.', 'https://image.tmdb.org/t/p/w500/AoGsDM02UVt0npBA8OvpDcZbaMi.jpg', 'https://image.tmdb.org/t/p/w780/AoGsDM02UVt0npBA8OvpDcZbaMi.jpg', 'https://www.youtube.com/embed', 0, 23456),
 
-('Money Heist', 'Action, Crime, Drama', 'series', 2021, 'Eight thieves take hostages and lock themselves in the Royal Mint of Spain as a criminal mastermind manipulates the police.', 'https://images.unsplash.com/photo-1600980697393-7f3277f6f24e?w=400', 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=1920', 'https://www.youtube.com/embed', 0, 28901),
+('Money Heist', 'Action, Crime, Drama', 'series', 2021, 'Eight thieves take hostages and lock themselves in the Royal Mint of Spain as a criminal mastermind manipulates the police.', 'https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg', 'https://image.tmdb.org/t/p/w780/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg', 'https://www.youtube.com/embed', 0, 28901),
 
-('House of Dragon', 'Action, Adventure, Fantasy', 'series', 2022, 'The internal succession war within House Targaryen at the end of its reign.', 'https://images.unsplash.com/photo-1535016120720-40c646be5580?w=400', 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=1920', 'https://www.youtube.com/embed', 0, 19876),
+('House of Dragon', 'Action, Adventure, Fantasy', 'series', 2022, 'The internal succession war within House Targaryen at the end of its reign.', 'https://image.tmdb.org/t/p/w500/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg', 'https://image.tmdb.org/t/p/w780/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg', 'https://www.youtube.com/embed', 0, 19876),
 
-('Squid Game', 'Action, Drama, Mystery', 'series', 2021, 'Hundreds of cash-strapped players accept a strange invitation to compete in children games.', 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1920', 'https://www.youtube.com/embed', 0, 35678),
+('Squid Game', 'Action, Drama, Mystery', 'series', 2021, 'Hundreds of cash-strapped players accept a strange invitation to compete in children games.', 'https://image.tmdb.org/t/p/w500/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg', 'https://image.tmdb.org/t/p/w780/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg', 'https://www.youtube.com/embed', 0, 35678),
 
-('The Office', 'Comedy', 'series', 2013, 'A mockumentary on a group of typical office workers, where the workday consists of ego clashes.', 'https://images.unsplash.com/photo-1534996858221-380b92700493?w=400', 'https://images.unsplash.com/photo-1534809027769-b00d7a0f9d6f?w=1920', 'https://www.youtube.com/embed', 0, 12345),
+('The Office', 'Comedy', 'series', 2013, 'A mockumentary on a group of typical office workers, where the workday consists of ego clashes.', 'https://image.tmdb.org/t/p/w500/dg9e5fPRRId8PoBE0F6jl5y85Eu.jpg', 'https://image.tmdb.org/t/p/w780/dg9e5fPRRId8PoBE0F6jl5y85Eu.jpg', 'https://www.youtube.com/embed', 0, 12345),
 
-('Friends', 'Comedy, Romance', 'series', 2004, 'Follows the personal and professional lives of six twenty to thirty-something-year-old friends.', 'https://images.unsplash.com/photo-1518676590747-1e3d2a04c9a0?w=400', 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=1920', 'https://www.youtube.com/embed', 0, 34567),
+('Friends', 'Comedy, Romance', 'series', 2004, 'Follows the personal and professional lives of six twenty to thirty-something-year-old friends.', 'https://image.tmdb.org/t/p/w500/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg', 'https://image.tmdb.org/t/p/w780/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg', 'https://www.youtube.com/embed', 0, 34567),
 
 -- More TRENDING
-('Gladiator', 'Action, Adventure, Drama', 'trending', 2024, 'A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family.', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400', 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1920', 'https://www.youtube.com/embed', 0, 15678),
+('Gladiator', 'Action, Adventure, Drama', 'trending', 2000, 'A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family.', 'https://image.tmdb.org/t/p/w500/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg', 'https://image.tmdb.org/t/p/w780/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg', 'https://www.youtube.com/embed', 0, 15678),
 
-('Avatar: The Way of Water', 'Action, Adventure, Fantasy', 'trending', 2022, 'Jake Sully and Neytiri form a family and do everything to protect each other.', 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400', 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920', 'https://www.youtube.com/embed', 0, 28765);
+('Avatar: The Way of Water', 'Action, Adventure, Fantasy', 'trending', 2022, 'Jake Sully and Neytiri form a family and do everything to protect each other.', 'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg', 'https://image.tmdb.org/t/p/w780/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg', 'https://www.youtube.com/embed', 0, 28765);
 
 -- Hero Slides
 INSERT INTO hero_slides (movie_id, title, subtitle, banner, slide_order, is_active) VALUES
-(1, 'The Last Kingdom', 'Pertarungan untuk tahta dan kehormatan. Saksikan kisah epik Uhtred dalam memulihkan tanah Saxon.', 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1920', 1, 1),
-(2, 'Stranger Things', 'Kejutan yang mengerikan datang dari dimensi lain. Apakah kamu siap?', 'https://images.unsplash.com/photo-1535016120720-40c646be5580?w=1920', 2, 1),
-(3, 'Wednesday', 'Wednesday Addams kembali dengan teka-teki murder mystery yang menegangkan!', 'https://images.unsplash.com/photo-1600093463592-8e36ae240ef3?w=1920', 3, 1);
+(1, 'The Last Kingdom', 'Pertarungan untuk tahta dan kehormatan. Saksikan kisah epik Uhtred dalam memulihkan tanah Saxon.', 'https://image.tmdb.org/t/p/w780/8eJf0hxgIhE6QSxbtuNCekTddy1.jpg', 1, 1),
+(2, 'Stranger Things', 'Kejutan yang mengerikan datang dari dimensi lain. Apakah kamu siap?', 'https://image.tmdb.org/t/p/w780/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg', 2, 1),
+(3, 'Wednesday', 'Wednesday Addams kembali dengan teka-teki murder mystery yang menegangkan!', 'https://image.tmdb.org/t/p/w780/9PFonBhy4cQy7Jz20NpMygczOkv.jpg', 3, 1);
 
 -- Sample My Lists
 INSERT INTO my_lists (user_id, movie_id) VALUES

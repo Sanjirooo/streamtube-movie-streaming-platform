@@ -71,10 +71,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p><a href="../login.php">User Login</a></p>
             </div>
 
-            <div style="margin-top: 20px; padding: 15px; background: var(--darker-bg); border-radius: 8px; font-size: 12px; color: var(--text-muted); text-align: center;">
-                <strong>Admin Account:</strong><br>
-                admin@streamtube.com / password123
-            </div>
         </div>
     </div>
 </body>
